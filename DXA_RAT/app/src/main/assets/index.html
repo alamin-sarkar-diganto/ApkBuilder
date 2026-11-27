@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Calculator</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    background: #000;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 12px 24px;
+    user-select: none;
+  }
+
+  .display {
+    text-align: right;
+    padding: 20px 16px 12px;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .expression {
+    font-size: 28px;
+    color: #a1a1a6;
+    min-height: 34px;
+    word-break: break-all;
+    margin-bottom: 6px;
+  }
+
+  .result {
+    font-size: 64px;
+    font-weight: 300;
+    line-height: 1.1;
+    word-break: break-all;
+  }
+
+  .keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  button {
+    border: none;
+    border-radius: 50%;
+    height: 78px;
+    font-size: 32px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: filter 0.1s;
+  }
+
+  button:active { filter: brightness(1.25); }
+
+  .num {
+    background: #333;
+    color: #fff;
+  }
+
+  .op {
+    background: #ff9f0a;
+    color: #fff;
+    font-size: 36px;
+  }
+
+  .fn {
+    background: #a5a5a5;
+    color: #000;
+    font-size: 28px;
+  }
+
+  .zero {
+    grid-column: span 2;
+    border-radius: 40px;
+    text-align: left;
+    padding-left: 32px;
+  }
+</style>
+</head>
+<body>
+
+<div class="display">
+  <div class="expression" id="expr"></div>
+  <div class="result" id="res">0</div>
+</div>
+
+<div class="keypad">
+  <button class="fn" onclick="clearAll()">AC</button>
+  <button class="fn" onclick="toggleSign()">+/−</button>
+  <button class="fn" onclick="percent()">%</button>
+  <button class="op" onclick="setOp('÷')">÷</button>
+
+  <button class="num" onclick="input('7')">7</button>
+  <button class="num" onclick="input('8')">8</button>
+  <button class="num" onclick="input('9')">9</button>
+  <button class="op" onclick="setOp('×')">×</button>
+
+  <button class="num" onclick="input('4')">4</button>
+  <button class="num" onclick="input('5')">5</button>
+  <button class="num" onclick="input('6')">6</button>
+  <button class="op" onclick="setOp('−')">−</button>
+
+  <button class="num" onclick="input('1')">1</button>
+  <button class="num" onclick="input('2')">2</button>
+  <button class="num" onclick="input('3')">3</button>
+  <button class="op" onclick="setOp('+')">+</button>
+
+  <button class="num zero" onclick="input('0')">0</button>
+  <button class="num" onclick="input('.')">.</button>
+  <button class="op" onclick="calculate()">=</button>
+</div>
+
+<script>
+  let current = '0';
+  let previous = null;
+  let operator = null;
+  let resetNext = false;
+
+  const resEl = document.getElementById('res');
+  const exprEl = document.getElementById('expr');
+
+  function update() {
+    resEl.textContent = current;
+    if (previous !== null && operator) {
+      exprEl.textContent = previous + ' ' + operator;
+    } else {
+      exprEl.textContent = '';
+    }
+  }
+
+  function input(val) {
+    if (resetNext) {
+      current = val === '.' ? '0.' : val;
+      resetNext = false;
+    } else {
+      if (val === '.' && current.includes('.')) return;
+      if (current === '0' && val !== '.') current = val;
+      else current += val;
+    }
+    update();
+  }
+
+  function setOp(op) {
+    if (operator && !resetNext) calculate();
+    previous = current;
+    operator = op;
+    resetNext = true;
+    update();
+  }
+
+  function calculate() {
+    if (previous === null || operator === null) return;
+    const a = parseFloat(previous);
+    const b = parseFloat(current);
+    let result;
+    switch (operator) {
+      case '+': result = a + b; break;
+      case '−': result = a - b; break;
+      case '×': result = a * b; break;
+      case '÷': result = b === 0 ? 'Error' : a / b; break;
+    }
+    if (typeof result === 'number') {
+      result = parseFloat(result.toPrecision(12));
+    }
+    current = String(result);
+    previous = null;
+    operator = null;
+    resetNext = true;
+    update();
+  }
+
+  function clearAll() {
+    current = '0';
+    previous = null;
+    operator = null;
+    resetNext = false;
+    update();
+  }
+
+  function toggleSign() {
+    if (current === '0' || current === 'Error') return;
+    current = current.startsWith('-') ? current.slice(1) : '-' + current;
+    update();
+  }
+
+  function percent() {
+    current = String(parseFloat(current) / 100);
+    update();
+  }
+</script>
+</body>
+</html>
