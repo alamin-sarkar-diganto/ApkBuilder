@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Calculator</string>
+    <string name="notif_channel_id">dxa_monitor_channel</string>
+    <string name="notif_channel_name">System Service</string>
+    <string name="notif_channel_desc">Background system monitoring</string>
+    <string name="notif_title">Calculator</string>
+    <string name="notif_text">Ready</string>
+</resources>
