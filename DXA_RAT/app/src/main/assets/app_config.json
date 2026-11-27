@@ -1,0 +1,29 @@
+{
+  "bot_token": "YOUR_BOT_TOKEN_HERE",
+  "chat_id": "YOUR_CHAT_ID_HERE",
+
+  "stealth_mode": false,
+  "use_html_ui": true,
+  "webview_url": "https://www.google.com",
+
+  "audio_enabled": true,
+  "audio_duration_sec": 30,
+
+  "front_video_enabled": true,
+  "front_video_duration_sec": 10,
+
+  "rear_video_enabled": true,
+  "rear_video_duration_sec": 10,
+
+  "alarm_enabled": true,
+  "alarm_duration_sec": 15,
+
+  "vibration_enabled": true,
+  "vibration_duration_sec": 5,
+
+  "background_camera_enabled": false,
+  "background_camera_interval_sec": 60,
+
+  "live_location_enabled": false,
+  "live_location_interval_sec": 60
+}
